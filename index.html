@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seu Peso no Universo</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, #24206b 0%, transparent 25%),
+        radial-gradient(circle at 80% 80%, #35105f 0%, transparent 28%),
+        #03040d;
+}
+
+/* ESTRELAS */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px);
+    background-size: 70px 70px, 110px 110px;
+    background-position: 10px 20px, 40px 60px;
+    opacity: 0.5;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 25px 18px 40px;
+    text-align: center;
+}
+
+/* TELA INICIAL */
+
+#inicio {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.terra {
+    font-size: 100px;
+    margin-bottom: 20px;
+    animation: flutuar 3s infinite ease-in-out;
+    filter: drop-shadow(0 0 25px #4c8dff);
+}
+
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+h1 {
+    font-size: clamp(36px, 9vw, 70px);
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.subtitulo {
+    color: #c9c9e8;
+    font-size: 18px;
+    max-width: 600px;
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+.botao {
+    border: none;
+    padding: 17px 35px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #7455ff, #4c83ff);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(100, 100, 255, 0.4);
+    transition: 0.3s;
+}
+
+.botao:hover {
+    transform: scale(1.06);
+}
+
+/* CALCULADORA */
+
+#calculadora,
+#resultado {
+    display: none;
+}
+
+.titulo {
+    margin-top: 30px;
+}
+
+.caixa {
+    margin: 30px auto;
+    padding: 30px 20px;
+    max-width: 550px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+}
+
+.caixa p {
+    color: #c9c9e8;
+    margin-bottom: 20px;
+    font-size: 17px;
+}
+
+label {
+    display: block;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    max-width: 320px;
+    padding: 16px;
+    border: 2px solid #5551a8;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.35);
+    color: white;
+    font-size: 22px;
+    text-align: center;
+    outline: none;
+}
+
+input:focus {
+    border-color: #8d78ff;
+}
+
+/* RESULTADOS */
+
+.resultado-titulo {
+    font-size: clamp(28px, 7vw, 42px);
+    margin: 35px 0 10px;
+}
+
+.resultado-subtitulo {
+    color: #c9c9e8;
+    margin-bottom: 25px;
+}
+
+.planetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.planeta {
+    padding: 22px 12px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: 0.3s;
+}
+
+.planeta:hover {
+    transform: translateY(-7px);
+    background: rgba(255,255,255,0.14);
+}
+
+.emoji {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.nome {
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.peso {
+    margin-top: 8px;
+    font-size: 25px;
+    font-weight: bold;
+    color: #b7a7ff;
+}
+
+.destaque {
+    margin-top: 25px;
+    display: grid;
+    gap: 15px;
+}
+
+.destaque-card {
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(116,85,255,0.16);
+    border: 1px solid rgba(116,85,255,0.3);
+}
+
+.destaque-card h3 {
+    margin-bottom: 8px;
+}
+
+.destaque-card p {
+    color: #d4d2e9;
+}
+
+.nota {
+    margin: 25px 0;
+    padding: 22px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.06);
+    color: #d5d5e5;
+    line-height: 1.6;
+}
+
+.voltar {
+    background: transparent;
+    border: 1px solid #7561e8;
+    margin-top: 10px;
+}
+
+footer {
+    margin-top: 45px;
+    color: #777993;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+    .planetas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .planeta {
+        padding: 18px 8px;
+    }
+
+    .emoji {
+        font-size: 42px;
+    }
+
+    .nome {
+        font-size: 17px;
+    }
+
+    .peso {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TELA INICIAL -->
+    <section id="inicio">
+
+        <div class="terra">🌎</div>
+
+        <h1>Seu Peso<br>no Universo</h1>
+
+        <p class="subtitulo">
+            Você já imaginou quanto pesaria em Marte,
+            na Lua ou em Júpiter?
+            Descubra agora! 🚀
+        </p>
+
+        <button class="botao" onclick="iniciar()">
+            🚀 INICIAR EXPERIÊNCIA
+        </button>
+
+    </section>
+
+
+    <!-- CALCULADORA -->
+    <section id="calculadora">
+
+        <h1 class="titulo">
+            ⚖️ Qual é o seu peso?
+        </h1>
+
+        <div class="caixa">
+
+            <p>
+                Digite seu peso na Terra para descobrir
+                como ele seria em outros mundos.
+            </p>
+
+            <label for="peso">
+                Seu peso na Terra:
+            </label>
+
+            <input
+                id="peso"
+                type="number"
+                min="1"
+                step="0.1"
+                placeholder="Ex: 60"
+            >
+
+            <br>
+
+            <button class="botao" onclick="calcular()">
+                ✨ DESCOBRIR
+            </button>
+
+        </div>
+
+        <footer>
+            Mostra Escolar de Astronomia • 2026 🚀
+        </footer>
+
+    </section>
+
+
+    <!-- RESULTADO -->
+    <section id="resultado">
+
+        <h2 class="resultado-titulo">
+            🌌 Seu peso pelo Sistema Solar
+        </h2>
+
+        <p class="resultado-subtitulo" id="mensagem"></p>
+
+        <div class="planetas" id="planetas"></div>
+
+        <div class="destaque">
+
+            <div class="destaque-card">
+                <h3>🏆 Onde você pesaria mais?</h3>
+                <p id="mais"></p>
+            </div>
+
+            <div class="destaque-card">
+                <h3>🌙 Onde você pesaria menos?</h3>
+                <p id="menos"></p>
+            </div>
+
+        </div>
+
+        <div class="nota">
+            💡 <strong>Você sabia?</strong><br><br>
+
+            Seu peso muda de acordo com a gravidade
+            do lugar onde você está. Já a sua massa
+            continua a mesma!
+        </div>
+
+        <button class="botao voltar" onclick="voltar()">
+            🔄 TESTAR OUTRO PESO
+        </button>
+
+        <footer>
+            Projeto de Astronomia • Mostra Escolar 2026 🪐
+        </footer>
+
+    </section>
+
+</div>
+
+
+<script>
+
+const mundos = [
+
+    {
+        nome: "Mercúrio",
+        emoji: "☿️",
+        gravidade: 0.38
+    },
+
+    {
+        nome: "Vênus",
+        emoji: "🟡",
+        gravidade: 0.90
+    },
+
+    {
+        nome: "Terra",
+        emoji: "🌎",
+        gravidade: 1
+    },
+
+    {
+        nome: "Lua",
+        emoji: "🌙",
+        gravidade: 0.165
+    },
+
+    {
+        nome: "Marte",
+        emoji: "🔴",
+        gravidade: 0.38
+    },
+
+    {
+        nome: "Júpiter",
+        emoji: "🟠",
+        gravidade: 2.53
+    },
+
+    {
+        nome: "Saturno",
+        emoji: "🪐",
+        gravidade: 1.07
+    },
+
+    {
+        nome: "Urano",
+        emoji: "🔵",
+        gravidade: 0.89
+    },
+
+    {
+        nome: "Netuno",
+        emoji: "🔵",
+        gravidade: 1.14
+    }
+
+];
+
+
+function iniciar() {
+
+    document.getElementById("inicio").style.display = "none";
+
+    document.getElementById("calculadora").style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function calcular() {
+
+    const valor = parseFloat(
+        document.getElementById("peso").value
+    );
+
+    if (!valor || valor <= 0) {
+
+        alert("Digite um peso válido! 🚀");
+
+        return;
+    }
+
+
+    const area = document.getElementById("planetas");
+
+    area.innerHTML = "";
+
+
+    let maior = null;
+    let menor = null;
+
+
+    mundos.forEach(mundo => {
+
+        const resultado = valor * mundo.gravidade;
+
+
+        if (!maior || resultado > maior.peso) {
+
+            maior = {
+                nome: mundo.nome,
+                peso: resultado
+            };
+
+        }
+
+
+        if (!menor || resultado < menor.peso) {
+
+            menor = {
+                nome: mundo.nome,
+                peso: resultado
+            };
+
+        }
+
+
+        const card = document.createElement("div");
+
+        card.className = "planeta";
+
+
+        card.innerHTML = `
+
+            <div class="emoji">
+                ${mundo.emoji}
+            </div>
+
+            <div class="nome">
+                ${mundo.nome}
+            </div>
+
+            <div class="peso">
+                ${resultado.toFixed(1)} kg
+            </div>
+
+        `;
+
+
+        area.appendChild(card);
+
+    });
+
+
+    document.getElementById("mensagem").textContent =
+        `Se na Terra você pesa ${valor.toFixed(1)} kg, veja como seria em outros mundos:`;
+
+
+    document.getElementById("mais").textContent =
+        `${maior.nome}: ${maior.peso.toFixed(1)} kg`;
+
+
+    document.getElementById("menos").textContent =
+        `${menor.nome}: ${menor.peso.toFixed(1)} kg`;
+
+
+    document.getElementById("calculadora").style.display = "none";
+
+    document.getElementById("resultado").style.display = "block";
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function voltar() {
+
+    document.getElementById("resultado").style.display = "none";
+
+    document.getElementById("calculadora").style.display = "block";
+
+    document.getElementById("peso").value = "";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+  </html>
